@@ -1,0 +1,89 @@
+% Standalone view of the replication data. Run python3 generate.py first.
+\RequirePackage[T1]{fontenc}
+\documentclass[10pt,conference,onecolumn,letterpaper]{IEEEtran}
+\usepackage{mathptmx,amsmath,booktabs,graphicx,tikz,microtype}
+\usepackage{hyperref}
+\definecolor{InkBlue}{HTML}{183B57}
+\definecolor{Teal}{HTML}{00756D}
+\definecolor{Grid}{HTML}{A6B4BF}
+\hypersetup{colorlinks=true,urlcolor=Teal,citecolor=Teal,linkcolor=Teal,
+  pdftitle={SWE MERA | Replication tables and figures}}
+\setlength{\textwidth}{534pt}
+\setlength{\textheight}{715pt}
+\setlength{\oddsidemargin}{-32pt}
+\setlength{\topmargin}{-33pt}
+\setlength{\headheight}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\renewcommand{\thetable}{\Roman{table}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\panel}[1]{\begin{minipage}[t]{258pt}\vspace{0pt}#1\end{minipage}}
+\newcommand{\topic}[1]{{\sffamily\bfseries\large\color{InkBlue}#1\par}\medskip}
+\newcommand{\sheet}[1]{%
+  {\small\sffamily\bfseries\color{Teal}SWE MERA\quad / \quad REPLICATION MATERIALS\hfill\thepage\quad / \quad 2\par}
+  \medskip{\color{InkBlue}\hrule height 1pt}\bigskip
+  {\huge\sffamily\bfseries\color{InkBlue}#1\par}\medskip}
+\newcommand{\finish}[1]{\par\vfill{\color{Grid}\hrule}\smallskip
+  {\sffamily\small\color{InkBlue}#1\par}}
+\makeatletter
+\newcommand{\inputrows}[1]{\@@input #1.tex }
+% Keep the original table and figure files in order on two fixed sheets.
+\renewenvironment{table}[1][]{\def\@captype{table}}{\par}
+\renewenvironment{table*}[1][]{\def\@captype{table}}{\par}
+\renewenvironment{figure}[1][]{\def\@captype{figure}}{\par}
+\long\def\@makecaption#1#2{\par\smallskip
+  {\small\raggedright\textcolor{Teal}{\sffamily\bfseries #1}\quad #2\par}\medskip}
+\makeatother
+\pagestyle{empty}
+\begin{document}
+\sheet{The repair agent and its tools}
+The released v05 agent uses a single worker, a task-local notebook and a clock that determines when to request a second reading of a patch. The three model families below also appear in the matched local comparison on page 2.
+\par\vfill
+\panel{\input{figures/architecture}}\hfill
+\panel{\input{tables/published}
+  \bigskip
+  {\small\raggedright Published scores use different harnesses and task versions. A dash indicates an unreported score. Follow the links below for the evaluation protocols.\par}
+  \begingroup
+  \renewcommand{\refname}{\texorpdfstring{\small\color{InkBlue}Model cards}{Model cards}}
+  \small
+  \begin{thebibliography}{3}
+  \setlength{\itemsep}{2pt}
+  \bibitem{laguna}\href{https://huggingface.co/poolside/Laguna-XS-2.1}{Poolside, Laguna XS 2.1}. Poolside agent in Harbor.
+  \bibitem{ornith}\href{https://huggingface.co/ornith-ai/Ornith-1.5-122B}{Ornith AI, Ornith-1.5-122B}. OpenHands results for Ornith and Qwen.
+  \bibitem{qwen}\href{https://huggingface.co/Qwen/Qwen3.8-27B}{Qwen Team, Qwen3.8-27B}. Claude Code on corrected SWE-bench Pro tasks.
+  \end{thebibliography}
+  \endgroup}
+\par\vfill
+\panel{\input{tables/interface}}\hfill
+\panel{\input{tables/routing}
+  \bigskip
+  {\small\raggedright The first nonempty submission determines the route. Each reviewer request fell back to the self-checklist. The verifier grades the checkout at exit even if the worker never calls \code{submit}. These groups have different time budgets at submission, so their success rates cannot establish which route works best.\par}}
+\par\vfill
+\panel{\input{tables/evolution}}\hfill
+\panel{\topic{Reading the version comparison}
+The three versions used the same Laguna model. Version v04 added recovery of tool calls from text, tolerance for indentation differences, syntax checks and shortening of old outputs. Version v05 added one fresh review.\par\medskip
+A count of zero means that the mechanism was available but the trace recorded no use. An automatic syntax check inside an edit does not count as a worker call to \code{check}.}
+\finish{Table I uses \code{data/published.json}. Tables II--IV use \code{data/study.json}. Figure 1 is the architecture diagram.}
+
+\newpage
+\sheet{Matched local trials}
+The six configurations each attempted the same 43 public Stage I tasks. Each task had a 30-minute repair budget. The set contains 17 Go, 16 Python and 10 PHP tasks, with 7 easy, 22 medium and 14 hard tasks.
+\par\vfill
+\input{tables/results}
+\par\vfill
+\panel{\begin{figure}\centering
+  \input{figures/outcomes}
+  \caption{All 13 tasks with differing outcomes. Filled cells mark success. All configurations solved another 11 tasks and failed the remaining 19.}
+\end{figure}}\hfill
+\panel{\topic{Reading the outcome matrix}
+The first three rows compare models with the same agent. The last three show the earlier Laguna versions and a control. The control retains the notebook and checklist and disables both the skill tool and the fresh reviewer.\par\medskip
+The 43 tasks passed their first reference-patch check. The secondary count of failed scoring tests excludes \code{php-006} for all configurations because two parsed reports were missing. All 43 rewards remain in the primary score.}
+\par\vfill
+\begingroup\setlength{\columnwidth}{258pt}\input{tables/behavior}\endgroup
+\par\vfill
+\topic{How to interpret the notebook counts}
+A restored note appears in a snapshot after the original write leaves the worker's prompt. An explicit notebook read is a separate action. A worker can record a fix after finding it, so the correlations in Table VI do not establish that writing a note improves the chance of success.
+\finish{Run \code{python3 generate.py} to regenerate the quantitative exhibits from the JSON files, then \code{tectonic exhibits.tex}.}
+\end{document}

@@ -1,0 +1,53 @@
+{
+  "benchmark": "SWE-bench",
+  "unit": "percent",
+  "missing": "Not reported for that protocol in the cited model card.",
+  "sources": {
+    "laguna": {
+      "url": "https://huggingface.co/poolside/Laguna-XS-2.1",
+      "method": "Poolside agent in Harbor. Mean pass@1 over four attempts per task for Verified and Multilingual and two for Pro."
+    },
+    "ornith": {
+      "url": "https://huggingface.co/ornith-ai/Ornith-1.5-122B",
+      "method": "OpenHands with anti-reward-hacking safeguards. Ornith reports the results of both Ornith-1.5-122B and Qwen3.8-27B under this protocol."
+    },
+    "qwen": {
+      "url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+      "method": "Claude Code on SWE-bench Pro with corrected tasks. The two Qwen Pro scores come from different evaluation protocols."
+    }
+  },
+  "scores": [
+    {
+      "model": "Laguna XS 2.1",
+      "harness": "Poolside",
+      "source": "laguna",
+      "verified": 70.9,
+      "multilingual": 63.1,
+      "pro": 47.6
+    },
+    {
+      "model": "Qwen3.8-27B",
+      "harness": "OpenHands",
+      "source": "ornith",
+      "verified": 76.8,
+      "multilingual": 70.3,
+      "pro": 65.5
+    },
+    {
+      "model": "Ornith-1.5-122B",
+      "harness": "OpenHands",
+      "source": "ornith",
+      "verified": 84.5,
+      "multilingual": 76.4,
+      "pro": 76.9
+    },
+    {
+      "model": "Qwen3.8-27B",
+      "harness": "Claude Code",
+      "source": "qwen",
+      "verified": null,
+      "multilingual": null,
+      "pro": 61.7
+    }
+  ]
+}

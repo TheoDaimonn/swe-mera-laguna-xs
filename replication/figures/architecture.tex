@@ -1,0 +1,44 @@
+% All coordinates are in points. Each pair of arrows is a request and its response.
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt,inner sep=0pt,font=\sffamily\footnotesize,
+  heading/.style={font=\sffamily\bfseries\footnotesize},
+  call/.style={->,>=stealth,line width=.65pt,draw=InkBlue},
+  result/.style={->,>=stealth,line width=.65pt,draw=Teal}]
+\filldraw[fill=InkBlue!4,draw=InkBlue,line width=.55pt] (0,99) rectangle (247,154);
+\fill[InkBlue] (0,139) rectangle (247,154);
+\node[heading,white] at (123.5,146.5) {Shared vLLM endpoint \enspace / \enspace Laguna XS 2.1};
+\draw[Grid] (123.5,99) -- (123.5,139);
+\node[heading,InkBlue] at (61.5,131) {Worker};
+\node at (61.5,119) {Issue, brief, retained turns};
+\node at (61.5,108) {Nine tools, repeated calls};
+\node[heading,InkBlue] at (185.5,131) {Reviewer};
+\node at (185.5,119) {Issue, diff, recent output};
+\node at (185.5,108) {One request, no tools};
+\draw[call] (7,76) -- (7,99);
+\draw[result] (116,99) -- (116,76);
+\node[InkBlue,anchor=west] at (11,87.5) {Prompt};
+\node[Teal,anchor=east] at (112,87.5) {Tool calls};
+\draw[call] (131,76) -- (131,99);
+\draw[result] (240,99) -- (240,76);
+\node[InkBlue,anchor=west] at (135,87.5) {Fresh context};
+\node[Teal,anchor=east] at (236,87.5) {Verdict};
+\filldraw[fill=Teal!7,draw=Teal,line width=.65pt] (0,47) rectangle (247,76);
+\node[heading,Teal] at (123.5,67) {Python coordinator on the Harbor runner};
+\node at (123.5,55.5) {Clock, history, notebook, playbooks, review state};
+\draw[call] (7,47) -- (7,26);
+\draw[result] (117,26) -- (117,47);
+\node[InkBlue,anchor=west] at (11,36.5) {Commands};
+\node[Teal,anchor=east] at (113,36.5) {Results};
+\draw[InkBlue,line width=.55pt] (0,0) rectangle (124,26);
+\node[heading,InkBlue] at (62,18) {Task container};
+\node at (62,7.5) {One checkout in \texttt{/testbed}};
+\draw[call] (124,10) -- (175,10);
+\node at (149.5,18.5) {After exit};
+\draw[InkBlue,line width=.55pt] (175,0) rectangle (247,26);
+\node[heading,InkBlue] at (211,18) {Verifier};
+\node at (211,7.5) {Binary reward};
+\end{tikzpicture}
+\caption{One v05 trial. Concurrent trials share the model server. Each worker acts on its own checkout through the coordinator.}
+\label{fig:architecture}
+\end{figure}

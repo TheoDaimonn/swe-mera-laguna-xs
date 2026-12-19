@@ -1,0 +1,15 @@
+\centering
+\caption{Notebook activity and association with success}
+\label{tab:memory}
+\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Agent & Adds & Edits & Wrote & Snap. & Rest. & $r$ \\
+\midrule
+\inputrows{tables/notes}
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\columnwidth}\footnotesize
+Adds and Edits count worker note creations and updates. Wrote and Snap. count trials with a write and with a notebook snapshot, respectively. Rest. counts distinct restored worker notes. $r$ is the point-biserial correlation of additions with binary reward over 43 trials.
+\end{minipage}

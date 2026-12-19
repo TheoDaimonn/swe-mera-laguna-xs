@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering
+\caption{Local Stage I results on 43 matched tasks per configuration. The first three rows use the standard v05 agent.}
+\label{tab:results}
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Overall} & \multicolumn{3}{c}{Solved by difficulty} & \multicolumn{3}{c}{Solved by language} & \multicolumn{3}{c}{Tests and actions} & \multicolumn{2}{c}{Tokens (M)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}\cmidrule(lr){7-9}\cmidrule(lr){10-12}\cmidrule(l){13-14}
+Configuration & Solved & \% & Easy & Medium & Hard & Go & Python & PHP & Failures & Steps & Test cmds. & Input & Output \\
+\midrule
+\inputrows{tables/scores}
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\textwidth}\footnotesize
+Failures are summed over 42 matched reports, counting each scoring test once per task. Test commands are shell calls matching test-runner patterns. Token totals include review requests and cached input. The control disables skills and fresh review.
+\end{minipage}
+\end{table*}

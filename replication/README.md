@@ -4,6 +4,16 @@
 
 There are two ways to use this directory. The offline workflow recalculates the reported results from the released measurements. A fresh Harbor evaluation runs the archived agents against the same set of public tasks and can produce different trajectories.
 
+## Supplementary analysis
+
+[Download the three-page supplement](supplement.pdf) for *What Do Software Repair Agents Actually Use? Memory, Skills, and Time-Aware Review in SWE MERA*.
+
+1. Reference checks and reasons for excluding six Stage I tasks and sixteen Final tasks locally.
+2. Matched Laguna and Qwen results by partition and language, including how 136 tasks received both v05 scores.
+3. Task memory, context occupancy, review outcomes and the doubled time budget.
+
+Final task labels are anonymous. The supplement reports aggregate results and omits private trajectories and patches. The scripts below reproduce the public Stage I exhibits. The official scores are in the [competition results](../README.md#official-stage-iii-results).
+
 ## 1. Rebuild the exhibits offline
 
 From the repository root, use Python 3.10 or later with its standard library. Run without `-O` so that the checks are active.

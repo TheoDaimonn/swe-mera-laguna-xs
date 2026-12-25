@@ -1,12 +1,12 @@
 # Laguna XS 2.1 repair agent for SWE MERA
 
-**What Do Software Repair Agents Actually Use? Memory, On-Demand Skills, and Time-Aware Review in SWE MERA**
+**What Do Software Repair Agents Actually Use? Memory, Skills, and Time-Aware Review in SWE MERA**
 
 Ivan Zaytsev and Dalgat Ibragimov · ICSE 2027 Competition Track
 
 The submitted agent placed **second on Stage III Main** and **tied for fifth on Final**. A Python coordinator manages one checkout, a task-local notebook and a 30-minute clock. The worker and an optional reviewer use the same model with separate contexts.
 
-[Submitted ZIP](https://raw.githubusercontent.com/TheoDaimonn/swe-mera-laguna-xs/f572f77927a3421be7b69922be8b526b59cedf1c/versions/2026-11-21_v05_laguna-xs-2.1/v05_laguna-xs-2.1.zip) · [Tagged source](https://github.com/TheoDaimonn/swe-mera-laguna-xs/tree/v05) · [Tables and figures](replication/exhibits.pdf) · [Data and reproduction guide](replication/)
+[Submitted ZIP](https://raw.githubusercontent.com/TheoDaimonn/swe-mera-laguna-xs/f572f77927a3421be7b69922be8b526b59cedf1c/versions/2026-11-21_v05_laguna-xs-2.1/v05_laguna-xs-2.1.zip) · [Tagged source](https://github.com/TheoDaimonn/swe-mera-laguna-xs/tree/v05) · [Supplementary analysis (PDF)](replication/supplement.pdf) · [Tables and figures](replication/exhibits.pdf) · [Data and reproduction guide](replication/)
 
 ## Official Stage III results
 
@@ -17,7 +17,7 @@ The competition organizers confirmed these results for `v05_laguna-xs-2.1.zip` w
 | Debug | 27/53 | 50.94% | Zero errors |
 | **Final** | **40/160** | **25.00%** | **Tied for fifth overall** |
 | ↳ Main | 22/59 | 37.29% | Second place |
-| ↳ Additional | 18/101 | 17.82% | Three verifier timeouts and one protocol error received no reward |
+| ↳ Additional | 18/101 | 17.82% | The final export records three missing rewards after revalidation |
 
 The entry was the only non-Qwen system in the Final top ten. The public score of 0.5094 corresponds to Debug. See the [SWE MERA Challenge](https://ods.ai/competitions/swe-mera-challenge) for the competition format.
 
